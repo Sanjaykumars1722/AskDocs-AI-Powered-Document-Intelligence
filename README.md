@@ -7,6 +7,20 @@ A full-stack AI SaaS platform built with **React, Vite, Tailwind CSS, FastAPI, M
 
 ---
 
+## Project Execution Links
+
+| Resource | URL | Description |
+| :--- | :--- | :--- |
+| **GitHub Repository** | [Sanjaykumars1722/AskDocs-AI-Powered-Document-Intelligence](https://github.com/Sanjaykumars1722/AskDocs-AI-Powered-Document-Intelligence) | Source code, tests, and documentation |
+| **Frontend App (Local)** | [http://localhost:5173](http://localhost:5173) | React + Vite SaaS Dashboard (when running `npm run dev`) |
+| **Backend API Docs (Swagger)** | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) | Interactive OpenAPI UI (when running `uvicorn`) |
+| **Backend ReDoc** | [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc) | Alternative FastAPI reference docs |
+| **Backend Health Check** | [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health) | Live API, database, and OpenAI status JSON |
+
+> **Live Cloud Deployment**: Not yet deployed to a remote host — start locally with the commands in [Running the Application](#running-the-application) to open the execution links above.
+
+---
+
 ## Architecture Diagram
 
 ```mermaid
@@ -138,14 +152,16 @@ npm install
 cd backend
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --host 127.0.0.1 --port 8000
 ```
-API docs will be available at `http://127.0.0.1:8000/docs`.
+- Backend API Base: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+- Interactive Swagger Docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- Health Endpoint: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
 
 ### Start the Frontend Dev Server
 ```bash
 cd frontend
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+- Open the Application: [http://localhost:5173](http://localhost:5173)
 
 ---
 
