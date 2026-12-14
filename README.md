@@ -1,9 +1,26 @@
 # AskDocs AI – Document Intelligence & Interview Assessment Platform
 
-A full-stack AI SaaS platform built with **React, Vite, Tailwind CSS, FastAPI, MongoDB, FAISS, OpenAI, Whisper, and OpenCV/DeepFace** that combines two end-to-end modules:
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18%20%2B%20Vite-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![FAISS](https://img.shields.io/badge/Vector%20DB-FAISS%20IndexFlatIP-4F46E5)](https://github.com/facebookresearch/faiss)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-1. **AskDocs RAG Document Intelligence**: Upload PDF, DOCX, and TXT documents, chunk and embed them into user-isolated FAISS vector indexes, and ask grounded questions with inline source and page citations.
-2. **AI Interview Assessment Lab**: Record or upload interview audio and optional video to analyze speech transcription, speaking pace (WPM), pauses, filler words, fluency score, pronunciation notes, and visual camera-framing indicators—with downloadable Markdown reports.
+**AskDocs AI** is a full-stack, production-structured AI SaaS platform that unifies **grounded document question-answering (RAG)** and **multimodal interview communication assessment** behind a secure, multi-tenant FastAPI backend and a responsive React + Tailwind CSS dashboard.
+
+Built with an emphasis on **engineering rigor, data isolation, and responsible AI**:
+1. **AskDocs RAG Document Intelligence** — Ingests PDF, DOCX, and TXT files into per-user isolated FAISS `IndexFlatIP` vector indexes, delivering citation-backed answers with page numbers, similarity scores, and explicit refusal when evidence is missing.
+2. **AI Interview Assessment Lab** — Evaluates recorded or uploaded interview responses using Whisper transcription, acoustic pause detection, speaking pace (WPM), filler-word analytics, fluency scoring, and OpenCV/DeepFace camera-framing indicators—paired with transparent limitations notices and downloadable Markdown reports.
+
+---
+
+## Engineering Highlights
+
+- **Strict Multi-Tenant Vector Isolation**: Each authenticated user receives isolated document storage, media storage, and a dedicated FAISS vector index (`IndexFlatIP` over L2-normalized embeddings) with instant index rebuilds on document deletion.
+- **Anti-Hallucination Grounding**: RAG prompts constrain generation strictly to retrieved document excerpts with inline `[Source: filename, Page X]` references and clear fallback messaging when relevant context is absent.
+- **Signal-Level + LLM Speech Analytics**: Combines Whisper verbose segment timestamps and 100ms-window WAV RMS energy analysis to measure true speaking vs. pause duration alongside WPM, filler density, and fluency scoring.
+- **Responsible Computer Vision Design**: Visual framing indicators (face visibility ratio, head centering, eye-region presence) are explicitly scoped as geometric camera-alignment cues and never presented as definitive measures of emotion, personality, or inner confidence.
+- **Resilient Persistence & Dev Mode**: Built on async MongoDB (`motor`) with automatic local JSON persistence fallback and an optional `ENABLE_MOCK_AI` mode for deterministic offline testing.
 
 ---
 
@@ -233,6 +250,16 @@ Tests cover:
 - Multi-speaker diarization for panel interview recordings
 - Real-time streaming Server-Sent Events (SSE) for chat responses
 - Docker Compose configuration with MongoDB and Nginx reverse proxy
+
+---
+
+## About the Author
+
+**Sanjay Kumar** ([@Sanjaykumars1722](https://github.com/Sanjaykumars1722))  
+Full-Stack & AI/ML Developer focused on building practical, end-to-end AI systems—combining Retrieval-Augmented Generation (RAG), vector search, speech & computer-vision pipelines, clean REST APIs with FastAPI, and modern React interfaces.
+
+- **GitHub Profile**: [https://github.com/Sanjaykumars1722](https://github.com/Sanjaykumars1722)
+- **Project Repository**: [AskDocs-AI-Powered-Document-Intelligence](https://github.com/Sanjaykumars1722/AskDocs-AI-Powered-Document-Intelligence)
 
 ---
 
